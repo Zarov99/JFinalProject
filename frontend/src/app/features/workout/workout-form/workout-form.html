@@ -1,0 +1,35 @@
+<app-navbar />
+
+<div class="page">
+  <div class="card" style="max-width: 480px; margin: 0 auto;">
+    <h1>New Workout</h1>
+
+    @if (errorMessage()) {
+      <p class="error-banner">{{ errorMessage() }}</p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div>
+        <label for="name">Name</label>
+        <input id="name" type="text" formControlName="name" placeholder="Leg Day" />
+        @if (form.controls.name.invalid && form.controls.name.touched) {
+          <div class="field-error">Name is required.</div>
+        }
+      </div>
+
+      <div>
+        <label for="date">Date</label>
+        <input id="date" type="date" formControlName="date" />
+      </div>
+
+      <div>
+        <label for="notes">Notes</label>
+        <textarea id="notes" formControlName="notes" rows="3" placeholder="Optional notes"></textarea>
+      </div>
+
+      <button class="btn" type="submit" [disabled]="submitting()">
+        {{ submitting() ? 'Saving...' : 'Create Workout' }}
+      </button>
+    </form>
+  </div>
+</div>

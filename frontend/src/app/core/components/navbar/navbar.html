@@ -1,0 +1,9 @@
+<nav class="navbar">
+  <a class="brand" routerLink="/dashboard">FitTrack</a>
+  <div class="nav-actions">
+    @if (authService.currentEmail()) {
+      <span class="muted" style="color: #ccc;">{{ authService.currentEmail() }}</span>
+      <button (click)="logout()">Log out</button>
+    }
+  </div>
+</nav>

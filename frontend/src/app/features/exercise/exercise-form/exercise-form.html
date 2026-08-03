@@ -1,0 +1,40 @@
+<app-navbar />
+
+<div class="page">
+  <div class="card" style="max-width: 480px; margin: 0 auto;">
+    <h1>Add Exercise</h1>
+
+    @if (errorMessage()) {
+      <p class="error-banner">{{ errorMessage() }}</p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div>
+        <label for="name">Exercise name</label>
+        <input id="name" type="text" formControlName="name" placeholder="Back Squat" />
+        @if (form.controls.name.invalid && form.controls.name.touched) {
+          <div class="field-error">Name is required.</div>
+        }
+      </div>
+
+      <div class="row">
+        <div style="flex:1;">
+          <label for="sets">Sets</label>
+          <input id="sets" type="number" formControlName="sets" min="1" />
+        </div>
+        <div style="flex:1;">
+          <label for="reps">Reps</label>
+          <input id="reps" type="number" formControlName="reps" min="1" />
+        </div>
+        <div style="flex:1;">
+          <label for="weightKg">Weight (kg)</label>
+          <input id="weightKg" type="number" formControlName="weightKg" min="0" step="0.5" />
+        </div>
+      </div>
+
+      <button class="btn" type="submit" [disabled]="submitting()">
+        {{ submitting() ? 'Saving...' : 'Add Exercise' }}
+      </button>
+    </form>
+  </div>
+</div>

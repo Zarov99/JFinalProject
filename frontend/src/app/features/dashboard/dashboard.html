@@ -1,0 +1,34 @@
+<app-navbar />
+
+<div class="page">
+  <div class="row-between">
+    <h1>Your Workouts</h1>
+    <a class="btn" routerLink="/workout/new">+ New Workout</a>
+  </div>
+
+  @if (errorMessage()) {
+    <p class="error-banner">{{ errorMessage() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="muted">Loading...</p>
+  } @else if (workouts().length === 0) {
+    <div class="card empty-state">
+      No workouts yet. Create your first one to get started.
+    </div>
+  } @else {
+    <ul class="list">
+      @for (workout of workouts(); track workout.id) {
+        <li>
+          <a class="list-item" [routerLink]="['/workout', workout.id]">
+            <div>
+              <strong>{{ workout.name }}</strong>
+              <div class="muted">{{ workout.date }} &middot; {{ workout.exerciseCount }} exercise(s)</div>
+            </div>
+            <button class="btn btn-danger btn-small" (click)="deleteWorkout(workout.id, $event)">Delete</button>
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</div>

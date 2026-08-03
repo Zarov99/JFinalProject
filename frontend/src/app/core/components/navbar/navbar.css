@@ -1,0 +1,6 @@
+button {
+  background: transparent;
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 0.35rem 0.75rem;
+}
