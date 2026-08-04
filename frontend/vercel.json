@@ -1,5 +1,5 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "http://54.90.223.56/api/:path*" }
+    { "source": "/api/:path*", "destination": "https://fittrack-backend-9t0b.onrender.com/api/:path*" }
   ]
 }
