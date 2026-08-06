@@ -11,7 +11,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
 
   const token = tokenService.getToken();
-  const authReq = token
+  const authReq = token && !req.url.includes('/auth/')
     ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
     : req;
 
